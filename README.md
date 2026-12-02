@@ -16,6 +16,8 @@ The board is a 32-bit SWAR bitboard `(us, them, kings)`: compulsory captures are
 MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3.13 main.py  # example URL — the real env URL comes from make.fun
 ```
 
+The engine speaks HTTP to `MAKEFUN_ENV_URL` (the env URL make.fun provides at grading time): it posts to `/game` to start a trial, then to `/move` once per turn with the chosen move, and never calls `/resign`. One process plays the whole trial — up to 24 games — on a fixed node budget, so the result is deterministic.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=n83vnd8x&utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
